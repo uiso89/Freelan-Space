@@ -85,6 +85,7 @@ const labels = <String, List<String>>{
   'inAppNotifications': ['In-app notification', 'In-app notification'],
   'pushNotifications': ['Push notification', 'Push notification'],
   'workspaceMenu': ['Workspace', 'Workspace'],
+  'adminSecurity': ['Admin security', 'Admin സുരക്ഷ'],
   'allUsersFilter': ['All users', 'എല്ലാ users'],
   'joinDateFilter': ['Join date (UTC)', 'ചേർന്ന തീയതി (UTC)'],
   'lastLoginFilter': ['Last login (UTC)', 'അവസാന login (UTC)'],
@@ -2457,6 +2458,14 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                     .client,
                                 canEdit: canEdit,
                               )
+                            : page == 'adminSecurity' &&
+                                  widget.gateway is SupabaseAdminGateway
+                            ? AdminOperationsPage(
+                                client: (widget.gateway as SupabaseAdminGateway)
+                                    .client,
+                                canEdit: canEdit,
+                                securityOnly: true,
+                              )
                             : AdminWorkspacePage(
                                 gateway:
                                     widget.gateway as AdminWorkspaceGateway,
@@ -2498,6 +2507,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                 ? 'Users Supports'
                                 : 'Users Supports',
                           ),
+                        ),
+                      if (widget.gateway is SupabaseAdminGateway)
+                        PopupMenuItem(
+                          value: 'adminSecurity',
+                          child: Text(at(context, 'adminSecurity')),
                         ),
                       PopupMenuItem(
                         value: 'overview',
@@ -4759,6 +4773,11 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
       client: (widget.gateway as SupabaseAdminGateway).client,
       canEdit: role == 'editor',
     ),
+    'adminSecurity' => AdminOperationsPage(
+      client: (widget.gateway as SupabaseAdminGateway).client,
+      canEdit: role == 'editor',
+      securityOnly: true,
+    ),
     _ => AdminWorkspacePage(
       gateway: widget.gateway as AdminWorkspaceGateway,
       page: key,
@@ -4825,6 +4844,7 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
         ('updates', Icons.system_update),
         ('homeSlides', Icons.view_carousel_outlined),
         ('socialLinks', Icons.public),
+        ('adminSecurity', Icons.lock_outline),
         ('roles', Icons.admin_panel_settings_outlined),
       ],
     ),
@@ -4840,6 +4860,7 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
     'instagramReports' ||
     'realName' ||
     'operations' ||
+    'adminSecurity' ||
     'deletedAccounts' ||
     'walletsManagement' ||
     'userFeatures' ||

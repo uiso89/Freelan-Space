@@ -162,11 +162,13 @@ class AdminOperationsPage extends StatefulWidget {
     required this.canEdit,
     this.initialPage = 'tickets',
     this.inboxOnly = false,
+    this.securityOnly = false,
   });
   final SupabaseClient client;
   final bool canEdit;
   final String initialPage;
   final bool inboxOnly;
+  final bool securityOnly;
   @override
   State<AdminOperationsPage> createState() => _AdminOperationsPageState();
 }
@@ -182,7 +184,7 @@ class _AdminOperationsPageState extends State<AdminOperationsPage> {
   @override
   void initState() {
     super.initState();
-    page = widget.initialPage;
+    page = widget.securityOnly ? 'security' : widget.initialPage;
     mfaRequired = page == 'security' ? loadMfaRequired() : Future.value(true);
     load();
   }
@@ -569,10 +571,12 @@ class _AdminOperationsPageState extends State<AdminOperationsPage> {
       appBar: AdminPageBar(
         title: widget.inboxOnly
             ? op(context, 'Notifications', 'അറിയിപ്പുകൾ')
+            : widget.securityOnly
+            ? op(context, 'Admin security', 'Admin സുരക്ഷ')
             : op(context, 'Admin operations', 'Admin പ്രവർത്തനങ്ങൾ'),
         icon: Icons.settings,
         desktop: adminWideHeader(context),
-        subtitle: widget.inboxOnly
+        subtitle: widget.inboxOnly || widget.securityOnly
             ? null
             : op(
                 context,
@@ -594,7 +598,7 @@ class _AdminOperationsPageState extends State<AdminOperationsPage> {
           ),
           child: Column(
             children: [
-              if (!widget.inboxOnly) ...[
+              if (!widget.inboxOnly && !widget.securityOnly) ...[
                 if (MediaQuery.sizeOf(context).width >= 1100)
                   Padding(
                     padding: const EdgeInsets.symmetric(
