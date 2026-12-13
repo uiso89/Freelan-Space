@@ -553,6 +553,10 @@ const words = <String, List<String>>{
     'ഈ ഇമെയിൽ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്.',
   ],
   'weakPassword': [passwordRequirementsEnglish, passwordRequirementsMalayalam],
+  'weakSignupPassword': [
+    'Password does not meet the requirements. Try Generate strong password.',
+    'പാസ്‌വേഡ് ആവശ്യകതകൾ പാലിക്കുന്നില്ല. Generate strong password ഉപയോഗിക്കുക.',
+  ],
 };
 String tr(BuildContext context, String key) {
   final code = Localizations.localeOf(context).languageCode;
@@ -1344,7 +1348,14 @@ class _AuthScreenState extends State<AuthScreen> {
         if (e is AuthException && authErrorKey(e) == 'tooManyRequests') {
           startCooldown();
         }
-        toast(context, friendlyError(context, e));
+        toast(
+          context,
+          registering &&
+                  e is AuthException &&
+                  authErrorKey(e) == 'passwordRequirements'
+              ? tr(context, 'weakSignupPassword')
+              : friendlyError(context, e),
+        );
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -1358,7 +1369,7 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
     if (registering && !meetsPasswordPolicy(password.text)) {
-      toast(context, tr(context, 'weakPassword'));
+      toast(context, tr(context, 'weakSignupPassword'));
       return;
     }
     final address = email.text.trim();
@@ -1491,6 +1502,7 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final inlineSupport = MediaQuery.textScalerOf(context).scale(14) <= 18;
+    final signingIn = pendingEmail == null && !registering;
     return UserPageScaffold(
       identity: pendingEmail != null
           ? UserPageIdentity.verification
@@ -1500,8 +1512,8 @@ class _AuthScreenState extends State<AuthScreen> {
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+          child: UserAuthLayout(
+            signingIn: signingIn,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Column(
@@ -1539,6 +1551,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       style: const TextStyle(color: Color(0xffa23636)),
                     ),
                   ],
+                  if (signingIn) const Spacer(),
                   if (pendingEmail != null) ...[
                     const SizedBox(height: 18),
                     const Center(child: UserOrbitMark(size: 88)),
@@ -1717,11 +1730,8 @@ class _AuthScreenState extends State<AuthScreen> {
                               child: Text(tr(context, 'forgot')),
                             ),
                           )
-                        else ...[
-                          const SizedBox(height: 8),
-                          Text(tr(context, 'weakPassword')),
+                        else
                           const SizedBox(height: 16),
-                        ],
                         GrowthPrimaryButton(
                           onPressed: busy || cooldown > 0 ? null : submit,
                           label: tr(
@@ -1781,6 +1791,9 @@ class _AuthScreenState extends State<AuthScreen> {
                       const SizedBox(height: 12),
                       const LegalLinks(),
                     ],
+                    if (signingIn && busy)
+                      const Center(child: CircularProgressIndicator()),
+                    if (signingIn) const Spacer(),
                     const SizedBox(height: 24),
                     if (registering)
                       TextButton(
@@ -1818,7 +1831,8 @@ class _AuthScreenState extends State<AuthScreen> {
                         child: Text(tr(context, 'receivedOtp')),
                       ),
                   ],
-                  if (busy) const Center(child: CircularProgressIndicator()),
+                  if (busy && !signingIn)
+                    const Center(child: CircularProgressIndicator()),
                 ],
               ),
             ),

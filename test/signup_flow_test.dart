@@ -111,6 +111,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: AuthScreen(actions: actions)));
     await tester.tap(find.text(words['noAccount']![0]));
     await tester.pump();
+    expect(find.text(words['weakPassword']![0]), findsNothing);
     await enterCredentials(tester);
     await tester.ensureVisible(
       find.widgetWithText(FilledButton, 'Create account'),
@@ -119,8 +120,39 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
     await tester.pump();
     expect(actions.calls, isEmpty);
-    expect(find.text(words['weakPassword']![0]), findsWidgets);
+    expect(find.text(words['weakPassword']![0]), findsNothing);
+    expect(find.text(words['weakSignupPassword']![0]), findsOneWidget);
   });
+
+  testWidgets(
+    'signup handles a server password rejection without the removed text',
+    (tester) async {
+      final actions = FakeAuth()
+        ..error = const AuthException('Weak password', code: 'weak_password');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: AuthScreen(
+            actions: actions,
+            captchaProvider: (_) async => 'synthetic-challenge',
+          ),
+        ),
+      );
+      await tester.tap(find.text(words['noAccount']![0]));
+      await tester.pump();
+      await enterCredentials(tester);
+      await tester.enterText(
+        find.byKey(const Key('password')),
+        'Synthetic-123A',
+      );
+      final submit = find.widgetWithText(FilledButton, 'Create account');
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pump();
+      expect(actions.calls, ['signup:person@example.test']);
+      expect(find.text(words['weakPassword']![0]), findsNothing);
+      expect(find.text(words['weakSignupPassword']![0]), findsOneWidget);
+    },
+  );
 
   testWidgets('recovery rejects weak passwords before calling Auth', (
     tester,
