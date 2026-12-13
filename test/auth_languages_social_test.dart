@@ -72,6 +72,62 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+  testWidgets('sign-in is centered and signup invitation sits at the bottom', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(home: AuthScreen(actions: FakeActions())),
+    );
+    await tester.pumpAndSettle();
+
+    final headerBottom = tester
+        .getBottomLeft(find.byType(AuthLanguagePicker))
+        .dy;
+    final heroTop = tester
+        .getTopLeft(find.byKey(const Key('user_auth_hero')))
+        .dy;
+    final formBottom = tester
+        .getBottomLeft(find.byKey(const Key('user_auth_form_panel')))
+        .dy;
+    final invitation = find.byKey(const Key('auth_signup_invitation'));
+    final invitationTop = tester.getTopLeft(invitation).dy;
+    expect(tester.getBottomLeft(invitation).dy, closeTo(1000 - 28, 1));
+    expect(heroTop - headerBottom, closeTo(invitationTop - formBottom, 20));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('compact sign-in can scroll to create account with large text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 520);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(1.5)),
+          child: child!,
+        ),
+        home: AuthScreen(actions: FakeActions()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final invitation = find.byKey(const Key('auth_signup_invitation'));
+    await tester.ensureVisible(invitation);
+    await tester.tap(invitation);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('name')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   test('social links permit only expected HTTPS platform hosts', () {
     expect(
       validOfficialSocialUrl('instagram', 'https://www.instagram.com/freelan'),

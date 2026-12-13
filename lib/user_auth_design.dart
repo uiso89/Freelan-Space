@@ -3,6 +3,36 @@ import 'package:flutter/material.dart';
 import 'design.dart';
 import 'user_tokens.dart';
 
+/// Fills the screen for sign-in while allowing shorter screens to scroll.
+class UserAuthLayout extends StatelessWidget {
+  const UserAuthLayout({
+    super.key,
+    required this.signingIn,
+    required this.child,
+  });
+
+  final bool signingIn;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 460),
+    child: LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: signingIn && constraints.maxHeight > 50
+                ? constraints.maxHeight - 50
+                : 0,
+          ),
+          child: signingIn ? IntrinsicHeight(child: child) : child,
+        ),
+      ),
+    ),
+  );
+}
+
 /// Shared visual heading for sign-in and account creation.
 class UserAuthHero extends StatelessWidget {
   const UserAuthHero({super.key, required this.title, required this.subtitle});
