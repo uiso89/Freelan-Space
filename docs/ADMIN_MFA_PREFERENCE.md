@@ -4,7 +4,13 @@
 
 Administrator access previously required a verified factor and an AAL2 session for every business API. This change allows each administrator to turn that requirement off for their own account; the default remains on. With it off, a password-only session can access the administrator APIs permitted by that account's role, including wallet and release operations. Other administrators' settings are independent.
 
-In Admin operations → Security, use **Require MFA for my admin access**. Changing either direction requires an authenticator code; factors are retained when the requirement is off. Changes are recorded in the administrator activity log. If the setting cannot be loaded, the app keeps the existing MFA challenge and the switch cannot be changed.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:062c085692a86d5722c0059924ba2fcf669179b8a5c7237d5eaea882378025f7 -->
+
+In the Windows admin sidebar, open **App management → Admin security** and use **Require MFA for my admin access**. In the compact layout, open **Workspace → Admin security**. Changing either direction requires an authenticator code; factors are retained when the requirement is off. Changes are recorded in the administrator activity log. If the setting cannot be loaded, the app keeps the existing MFA challenge and the switch cannot be changed.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated:v1 -->
 
