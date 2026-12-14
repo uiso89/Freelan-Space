@@ -23,3 +23,9 @@
   .hero-actions{flex-wrap:wrap}
   :lang(ml) .hero h1,:lang(hi) .hero h1,:lang(ta) .hero h1,:lang(ar) .hero h1{font-size:clamp(32px,9vw,58px)}
 }
+
+/* Instagram campaign overview */
+.services-section{padding:110px 0;background:#fff}.services-heading{display:flex;align-items:end;justify-content:space-between;gap:40px}.services-heading h2{font-size:clamp(38px,4vw,53px);letter-spacing:-3px;line-height:1.15;margin:20px 0 0;font-weight:600}.services-heading>p{max-width:310px;margin:0 0 5px;color:#746d80;font-size:13px;line-height:1.9}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:45px}.service-card{border:1px solid #eee8f3;border-radius:14px;padding:25px;background:#fbf9fd}.service-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px}.service-icon svg{width:23px;height:23px}.lilac{background:#e8e9fa;color:#696cc4}.service-card h3{font-size:16px;margin:23px 0 8px}.service-card p,.services-note{font-size:11px;line-height:1.9;color:#746d80;margin:0}.services-note{margin-top:20px}.services-heading h2 em{letter-spacing:-3px}:lang(ml) .services-heading h2,:lang(hi) .services-heading h2,:lang(ta) .services-heading h2,:lang(ar) .services-heading h2,:lang(ml) .services-heading h2 em,:lang(hi) .services-heading h2 em,:lang(ta) .services-heading h2 em,:lang(ar) .services-heading h2 em{letter-spacing:normal;line-height:1.35}
+@media(max-width:850px){.service-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.services-section{padding:78px 0}.services-heading{display:block}.services-heading h2{font-size:39px;letter-spacing:-2px}.services-heading h2 em{letter-spacing:-2px}.services-heading>p{margin-top:20px}.service-grid{gap:12px;margin-top:30px}.service-card{padding:19px}.service-card h3{margin-top:18px}}
+@media(max-width:360px){.service-grid{grid-template-columns:1fr}}
