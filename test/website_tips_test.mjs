@@ -49,7 +49,7 @@ test('embeds supported links and preserves normal and unsafe links safely', asyn
   assert.equal(grid.children.length, 7);
   assert.equal(status.hidden, true);
   assert.equal(child(grid.children[0], 'iframe').src, 'https://www.instagram.com/reel/abc_123/embed/');
-  for (const card of grid.children.slice(1, 4)) assert.equal(child(card, 'iframe').src, 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
+  for (const card of grid.children.slice(1, 4)) assert.equal(child(card, 'iframe').src, 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?playsinline=1');
   assert.equal(child(grid.children[4], 'iframe'), undefined);
   assert.equal(child(grid.children[5], 'a').href, 'https://example.com/article');
   assert.equal(child(grid.children[6], 'a'), undefined);
