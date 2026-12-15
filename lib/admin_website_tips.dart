@@ -87,7 +87,9 @@ class _AdminWebsiteTipsPageState extends State<AdminWebsiteTipsPage> {
                     maxLength: 2048,
                     decoration: const InputDecoration(
                       labelText: 'Source link (optional)',
-                      hintText: 'https://…',
+                      hintText: 'Instagram reel, YouTube video, or HTTPS link',
+                      helperText: 'Instagram reels and YouTube videos appear embedded on the tips page.',
+                      helperMaxLines: 2,
                     ),
                   ),
                   SwitchListTile(

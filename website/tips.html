@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fb">
+  <meta name="description" content="Discover Instagram tips and videos from Freelan Space.">
+  <title>Tips — Freelan Space</title>
+  <link rel="icon" href="assets/brand_logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="tips-page">
+  <svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Freelan Space home"><img src="assets/brand_logo.png" alt=""><span>freelan<span class="brand-dot">.</span><small>SPACE</small></span></a>
+      <nav aria-label="Main navigation"><a href="index.html#services" data-en="Services" data-hi="सेवाएँ" data-ta="சேவைகள்" data-ar="الخدمات" data-ml="സേവനങ്ങൾ">Services</a><a href="index.html#how" data-en="How it works" data-hi="यह कैसे काम करता है" data-ta="இது எப்படிச் செயல்படுகிறது" data-ar="كيف تعمل" data-ml="എങ്ങനെ പ്രവർത്തിക്കുന്നു">How it works</a><a href="tips.html" aria-current="page" data-en="Tips" data-ml="ടിപ്സ്" data-hi="टिप्स" data-ta="குறிப்புகள்" data-ar="نصائح">Tips</a><a href="index.html#questions" data-en="FAQ" data-hi="सामान्य प्रश्न" data-ta="கேள்விகள்" data-ar="الأسئلة الشائعة" data-ml="ചോദ്യങ്ങൾ">FAQ</a></nav>
+      <div class="nav-actions"><label class="language"><svg aria-hidden="true"><use href="#globe"/></svg><span class="sr-only">Language</span><select aria-label="Language"><option value="en" lang="en">English</option><option value="ml" lang="ml">മലയാളം</option><option value="hi" lang="hi">हिन्दी</option><option value="ta" lang="ta">தமிழ்</option><option value="ar" lang="ar">العربية</option></select></label><a class="nav-cta" href="index.html#download"><span data-en="Download app" data-hi="ऐप डाउनलोड करें" data-ta="செயலியைப் பதிவிறக்கவும்" data-ar="تنزيل التطبيق" data-ml="ആപ്പ് ഡൗൺലോഡ്">Download app</span><svg><use href="#arrow"/></svg></a></div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="tips-section" id="tips" aria-labelledby="tips-title">
+      <div class="container">
+        <div class="tips-heading"><div><span class="section-label" data-en="THE LATEST" data-ml="പുതിയ വിവരങ്ങൾ" data-hi="ताज़ा जानकारी" data-ta="புதிய தகவல்கள்" data-ar="آخر المستجدات">THE LATEST</span><h1 id="tips-title"><span data-en="Instagram updates," data-ml="Instagram അപ്ഡേറ്റുകൾ," data-hi="Instagram अपडेट," data-ta="Instagram புதுப்பிப்புகள்," data-ar="تحديثات Instagram،">Instagram updates,</span><br><em data-en="made simple." data-ml="ലളിതമായി അറിയാം." data-hi="आसान भाषा में।" data-ta="எளிமையாக அறியுங்கள்." data-ar="بكل بساطة.">made simple.</em></h1></div><p data-en="Discover new features and useful tips, shared by the Freelan Space team." data-ml="പുതിയ ഫീച്ചറുകളും ഉപകാരപ്രദമായ ടിപ്സുകളും Freelan Space ടീമിനൊപ്പം അറിയാം." data-hi="Freelan Space टीम से नई सुविधाएँ और उपयोगी टिप्स जानें।" data-ta="Freelan Space குழு பகிரும் புதிய அம்சங்களையும் பயனுள்ள குறிப்புகளையும் அறியுங்கள்." data-ar="اكتشف الميزات الجديدة والنصائح المفيدة من فريق Freelan Space.">Discover new features and useful tips, shared by the Freelan Space team.</p></div>
+        <p class="tips-status" id="tips-status" role="status" data-en="Loading tips…" data-ml="ടിപ്സ് ലോഡ് ചെയ്യുന്നു…" data-hi="टिप्स लोड हो रहे हैं…" data-ta="குறிப்புகள் ஏற்றப்படுகின்றன…" data-ar="جارٍ تحميل النصائح…">Loading tips…</p>
+        <div class="tips-grid" id="tips-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html" aria-label="Freelan Space home"><img src="assets/brand_logo.png" alt=""><span>freelan<span class="brand-dot">.</span><small>SPACE</small></span></a><p data-en="Grow together, one connection at a time." data-hi="हर जुड़ाव के साथ मिलकर आगे बढ़ें।" data-ta="ஒவ்வொரு இணைப்பிலும் ஒன்றாக வளர்வோம்." data-ar="ننمو معاً، تواصلاً بعد تواصل." data-ml="ഓരോ ബന്ധത്തിലൂടെയും ഒരുമിച്ച് വളരാം.">Grow together, one connection at a time.</p><span class="footer-copy">© <span id="year">2026</span> Freelan Space</span></div></footer>
+</body>
+</html>

@@ -39,10 +39,20 @@
 .tips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .tip-card{background:#fff;border:1px solid #e9e1f4;border-radius:22px;padding:28px;display:flex;flex-direction:column;min-width:0}
 .tip-card .tip-label{color:#7951c8;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.tip-card h3{font-size:1.2rem;line-height:1.4;margin:16px 0 10px;overflow-wrap:anywhere}
+.tip-card h2{font-size:1.2rem;line-height:1.4;margin:16px 0 10px;overflow-wrap:anywhere}
 .tip-card p{color:#746e80;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px}
 .tip-card a{color:#6841b9;font-weight:600;margin-top:auto;text-decoration:none}
 .tip-card a:hover{text-decoration:underline}
 .tips-status{color:#746e80}
 @media(max-width:800px){.tips-section{padding:70px 0}.tips-heading{display:block}.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.tips-grid{grid-template-columns:1fr}}
+
+/* Dedicated tips page and embedded videos */
+.tips-page main{min-height:calc(100vh - 190px);background:#f3effa}
+.tips-heading h1{font-size:clamp(2.2rem,4vw,3.7rem);line-height:1.15;letter-spacing:-.04em;margin:14px 0 0}
+.tips-heading h1 em{font-style:normal;color:#7951c8}
+.tip-embed{display:block;width:100%;border:0;border-radius:12px;background:#f3effa;margin:0 0 20px}
+.tip-embed-instagram{height:550px}
+.tip-embed-youtube{aspect-ratio:9/16}
+.nav nav a[aria-current=page]{color:var(--purple);font-weight:600}
+:lang(ml) .tips-heading h1,:lang(hi) .tips-heading h1,:lang(ta) .tips-heading h1,:lang(ar) .tips-heading h1{letter-spacing:normal;line-height:1.35}
