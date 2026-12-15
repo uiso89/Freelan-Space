@@ -29,3 +29,20 @@
 @media(max-width:850px){.service-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.services-section{padding:78px 0}.services-heading{display:block}.services-heading h2{font-size:39px;letter-spacing:-2px}.services-heading h2 em{letter-spacing:-2px}.services-heading>p{margin-top:20px}.service-grid{gap:12px;margin-top:30px}.service-card{padding:19px}.service-card h3{margin-top:18px}}
 @media(max-width:360px){.service-grid{grid-template-columns:1fr}}
+
+/* Public Instagram tips */
+.tips-section{padding:100px 0;background:#f3effa}
+.tips-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
+.tips-heading h2{font-size:clamp(2.2rem,4vw,3.7rem);line-height:1.15;letter-spacing:-.04em;margin:14px 0 0}
+.tips-heading h2 em{font-style:normal;color:#7951c8}
+.tips-heading>p{max-width:355px;line-height:1.8;color:#746e80}
+.tips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tip-card{background:#fff;border:1px solid #e9e1f4;border-radius:22px;padding:28px;display:flex;flex-direction:column;min-width:0}
+.tip-card .tip-label{color:#7951c8;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.tip-card h3{font-size:1.2rem;line-height:1.4;margin:16px 0 10px;overflow-wrap:anywhere}
+.tip-card p{color:#746e80;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px}
+.tip-card a{color:#6841b9;font-weight:600;margin-top:auto;text-decoration:none}
+.tip-card a:hover{text-decoration:underline}
+.tips-status{color:#746e80}
+@media(max-width:800px){.tips-section{padding:70px 0}.tips-heading{display:block}.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.tips-grid{grid-template-columns:1fr}}
