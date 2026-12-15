@@ -1,3 +1,4 @@
+import 'admin_website_tips.dart';
 import 'instagram_username_reports.dart';
 import 'admin_real_name_verification.dart';
 import 'admin_user_benefits.dart';
@@ -2437,6 +2438,13 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                 client: (widget.gateway as SupabaseAdminGateway)
                                     .client,
                               )
+                            : page == 'websiteTips' &&
+                                  widget.gateway is SupabaseAdminGateway
+                            ? AdminWebsiteTipsPage(
+                                client: (widget.gateway as SupabaseAdminGateway)
+                                    .client,
+                                canEdit: canEdit,
+                              )
                             : page == 'homeSlides' &&
                                   widget.gateway is SupabaseAdminGateway
                             ? AdminHomeSlidesPage(
@@ -2488,6 +2496,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
                         const PopupMenuItem(
                           value: 'deletedAccounts',
                           child: Text('Deleted accounts audit'),
+                        ),
+                      if (widget.gateway is SupabaseAdminGateway)
+                        const PopupMenuItem(
+                          value: 'websiteTips',
+                          child: Text('Website Instagram tips'),
                         ),
                       if (widget.gateway is SupabaseAdminGateway)
                         const PopupMenuItem(
@@ -4724,6 +4737,10 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
     'deletedAccounts' => AdminDeletedAccounts(
       client: (widget.gateway as SupabaseAdminGateway).client,
     ),
+    'websiteTips' => AdminWebsiteTipsPage(
+      client: (widget.gateway as SupabaseAdminGateway).client,
+      canEdit: role == 'editor',
+    ),
     'homeSlides' => AdminHomeSlidesPage(
       client: (widget.gateway as SupabaseAdminGateway).client,
       canEdit: role == 'editor',
@@ -4843,6 +4860,7 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
         ('pushNotifications', Icons.notifications_active_outlined),
         ('updates', Icons.system_update),
         ('homeSlides', Icons.view_carousel_outlined),
+        ('websiteTips', Icons.tips_and_updates_outlined),
         ('socialLinks', Icons.public),
         ('adminSecurity', Icons.lock_outline),
         ('roles', Icons.admin_panel_settings_outlined),
@@ -4868,6 +4886,7 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
     'pushNotifications' ||
     'updates' ||
     'homeSlides' ||
+    'websiteTips' ||
     'socialLinks' => widget.gateway is SupabaseAdminGateway,
     _ => true,
   };
@@ -4875,6 +4894,7 @@ class _AdminDesktopConsoleState extends State<AdminDesktopConsole> {
   String _pageLabel(BuildContext context, String key) => switch (key) {
     'userFeatures' => 'User features',
     'homeSlides' => 'Home slideshow',
+    'websiteTips' => 'Website Instagram tips',
     'updates' => 'App releases',
     'operations' => 'Users Supports',
     _ => at(context, key),
