@@ -31,7 +31,7 @@
       else if (path.length === 2 && ['shorts', 'embed'].includes(path[0])) id = path[1];
     }
     if (id && /^[A-Za-z0-9_-]{11}$/.test(id)) {
-      return {platform: 'youtube', src: `https://www.youtube-nocookie.com/embed/${id}`};
+      return {platform: 'youtube', src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1`};
     }
     return null;
   }
